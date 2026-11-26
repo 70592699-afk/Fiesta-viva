@@ -1,0 +1,21 @@
+$ node --check js/cotizador.js
+OK
+$ node --check js/app.js
+OK
+IDs HTML: 31
+IDs duplicados: []
+Referencias locales src/href faltantes: []
+Referencias srcset comprobadas: 24
+Referencias srcset faltantes: []
+Tamaño de las versiones WebP de 400 px:
+servicio-cumpleanos-400.webp: 8038 bytes
+servicio-bodas-400.webp: 5180 bytes
+servicio-quinceanero-400.webp: 8836 bytes
+servicio-baby-shower-400.webp: 3848 bytes
+servicio-corporativo-400.webp: 5144 bytes
+servicio-infantil-400.webp: 7768 bytes
+galeria-mesa-postres-400.webp: 4986 bytes
+galeria-arco-globos-400.webp: 7088 bytes
+galeria-pista-baile-400.webp: 7698 bytes
+galeria-brindis-400.webp: 6398 bytes
+Todas las WebP son menores de 15 KB: True

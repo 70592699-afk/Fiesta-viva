@@ -1,0 +1,30 @@
+$ node pruebas/cotizador.test.js
+
+✔ Datos correctos: sin errores
+✔ Nombre corto y correo inválido
+✔ Tipo de evento no seleccionado
+✔ Fecha con menos de 15 días
+✔ Fecha inexistente
+✔ Límites de invitados
+✔ Cálculo viernes: paquete clásico 50 invitados
+✔ Cálculo sábado: Premium 120 + DJ y fotografía
+✔ Extras desconocidos se ignoran
+✔ Formato de moneda peruana
+✔ Invitados rechaza notación, hexadecimal, ceros, signo y decimales
+✔ Invitados acepta espacios alrededor del entero
+✔ Extras duplicados se cuentan una sola vez
+✔ Claves desconocidas y heredadas no se aceptan como extras
+✔ Paquete y evento con claves heredadas se rechazan
+✔ Fecha máxima: 23/05/2028 válida
+✔ Fecha máxima: 24/05/2028 inválida
+✔ Nombre solo números y nombre de dos letras se rechazan
+✔ Nombre con tildes y ñ se acepta
+✔ Correo con dos puntos seguidos se rechaza
+✔ Descuento no se aplica a 199 invitados
+✔ Descuento del 5 % se aplica a 200 invitados solo al paquete
+✔ Barra de cócteles está en la fuente TARIFAS
+✔ Mensaje WhatsApp no incluye correo ni notas
+✔ Número de WhatsApp de demostración definido en TARIFAS
+✔ Descuento se aplica antes del recargo sabatino
+
+26 pruebas superadas
