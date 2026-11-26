@@ -1,79 +1,150 @@
-# Fiesta Viva · Sitio web con cotizador de eventos
+# Fiesta Viva Eventos S.A.C.
 
-Proyecto académico del Laboratorio 13 de Desarrollo de aplicaciones web I.
-Fiesta Viva Eventos S.A.C. es una empresa ficticia creada con fines académicos.
-Se conservan el diseño, los paquetes, precios e ilustraciones originales.
+**Desarrollo de Aplicaciones Web I · Semana 13 · Laboratorio N.° 13**
+Docente: Mag. Charles García Donayres
 
-## Cómo ejecutarlo
+> Empresa **ficticia**, creada con fines académicos.
 
-1. Abrir la carpeta `fiesta-viva3` en Visual Studio Code.
-2. Abrir `index.html` con Live Server o servir la carpeta desde un servidor local.
-3. Ejecutar las pruebas con `node pruebas/cotizador.test.js`.
+## 1. Descripción
+Página web responsive de una empresa de organización de eventos en Lima. Presenta servicios,
+paquetes y galería, e incluye un cotizador con validaciones y cálculo de recargo e IGV.
 
-## Estructura
+## 2. Tecnologías
+HTML5, CSS3 y JavaScript puro, sin frameworks ni librerías externas.
+Desarrollo con Visual Studio Code y Live Server; pruebas con Node.js 18 o superior.
 
-- `index.html`: página, formulario, galería, diálogo y preguntas frecuentes.
-- `css/estilos.css`: estilos mobile-first y componentes accesibles.
-- `js/cotizador.js`: tarifas, validación, cálculo y mensaje de WhatsApp (funciones puras).
-- `js/app.js`: menú, extras dinámicos, cotización en vivo, persistencia y galería.
-- `img/`: logotipo, favicon e ilustraciones originales más versiones optimizadas.
-- `pruebas/`: pruebas automáticas del cotizador.
-- `HALLAZGOS.md`: diagnóstico, cambios y verificaciones pendientes.
-- `evidencias/`: salidas de pruebas y comprobaciones realizadas.
+## 3. Estructura
+```text
+fiesta-viva/
+├── .github/copilot-instructions.md
+├── css/estilos.css
+├── evidencias/               capturas de evidencia
+├── img/                      imágenes del laboratorio (26 archivos)
+├── js/cotizador.js           lógica de negocio (sin DOM)
+├── js/app.js                 interfaz
+├── pruebas/cotizador.test.js 10 pruebas automáticas
+├── herramientas/verificar-imagenes.js
+├── index.html
+└── README.md
+```
 
-## Reglas del cotizador
+## 4. Requisitos
+- Google Chrome o Microsoft Edge actualizado.
+- Visual Studio Code con la extensión **Live Server**.
+- Node.js 18 o superior (pruebas y verificación de imágenes).
+- Las 26 imágenes originales copiadas en `img/`.
 
-- De 20 a 500 invitados.
-- Reserva con al menos 15 días de anticipación y hasta 18 meses.
-- Sábado: recargo del 10 % sobre paquete descontado más extras.
-- Desde 200 invitados: descuento del 5 % solo sobre el paquete.
-- IGV del 18 % al final del cálculo.
-- Los extras se leen desde `TARIFAS.extras`; incluyen barra de cócteles (S/ 1 100).
-- Las notas del cliente no se guardan en `localStorage` ni se incluyen en WhatsApp.
+## 5. Abrir con Live Server
+1. En VS Code: **Archivo > Abrir carpeta** y elige `fiesta-viva`.
+2. Instala la extensión *Live Server* desde el panel de extensiones.
+3. Clic derecho en `index.html` > **Open with Live Server**.
 
-## Seguridad y accesibilidad
+## 6. Pruebas
+```bash
+node pruebas/cotizador.test.js
+node herramientas/verificar-imagenes.js
+```
+La primera debe mostrar `10 superadas, 0 falladas`. La segunda confirma que no falte
+ninguna imagen y que los anchos de `srcset` (800w y 1600w) sean los reales.
 
-- El contenido introducido por el usuario se inserta con `createElement` y
-  `textContent`; no se utiliza `innerHTML`.
-- Las notas tienen un máximo de 300 caracteres y conservan saltos de línea con
-  `white-space: pre-wrap`.
-- La galería usa botones y un `<dialog>` nativo, con cierre por Escape y retorno
-  del foco al elemento que abrió la imagen.
-- El resumen anuncia el total mediante `role="status"`; el contador de notas no
-  utiliza `aria-live`.
-- El guardado `fiestaViva.v1` contiene únicamente tipo, paquete, extras e
-  invitados. No guarda nombre, correo, fecha ni notas.
+## 7. Reglas del cotizador
+| Concepto | Regla |
+|---|---|
+| Paquetes (por invitado, sin IGV) | Esencial S/ 45 · Clásico S/ 70 · Premium S/ 110 |
+| Adicionales | DJ y sonido S/ 900 · Fotografía y video S/ 1,200 · Hora loca S/ 650 · Animación infantil S/ 500 · Mesa de postres S/ 750 |
+| Invitados | Entero entre 20 y 500 |
+| Fecha | Debe existir y tener 15 días o más de anticipación |
+| Sábado | Recargo de 10 % sobre paquete + adicionales |
+| IGV | 18 % sobre el subtotal (incluye el recargo) |
+| Validaciones | Nombre (3 caracteres o más), correo, tipo y paquete obligatorios |
 
-## Registro de instrucciones y uso de IA
+```text
+costo paquete = precio × invitados
+base          = costo paquete + adicionales
+recargo       = base × 0.10 (solo sábado)
+subtotal      = base + recargo
+IGV           = subtotal × 0.18
+total         = subtotal + IGV
+```
 
-1. Instrucción del proyecto: continuar sobre el sitio Fiesta Viva existente,
-   conservando diseño, precios, imágenes y estructura.
-2. Instrucción de los retos: reforzar validaciones, extras, descuento por volumen,
-   cotización en vivo, notas seguras, WhatsApp, guardado local, galería accesible,
-   optimización de imágenes y preguntas frecuentes.
-3. Instrucción de entrega: revisar el ZIP completo, ejecutar pruebas y no inventar
-   resultados, capturas, métricas ni commits.
+**Ejemplo:** sábado 12/12/2026, Premium, 120 invitados, DJ y fotografía:
+13,200 + 900 + 1,200 = 15,300; recargo 1,530; subtotal 16,830; IGV 3,029.40;
+**total S/ 19,859.40**.
 
-La IA se utilizó como apoyo para revisar y modificar código. Las pruebas y
-verificaciones que sí se ejecutaron se registran en `evidencias/` y `HALLAZGOS.md`.
+> El formulario compara con la fecha actual: el 12/12/2026 solo se acepta hasta el
+> 27/11/2026. Después, usa otro sábado con al menos 15 días de anticipación (el importe es
+> el mismo). Las pruebas usan una fecha fija (23/11/2026) y no cambian.
 
-## Tabla de verificación de afirmaciones
+## 8. Decisiones técnicas
+- **Dos archivos JavaScript:** la lógica se prueba en Node sin navegador.
+- **Fechas locales:** `new Date('2026-12-12')` se interpreta en UTC y en Perú daría el día 11.
+  Por eso se usa `new Date(año, mes, día)` y se compara el resultado para detectar fechas inexistentes.
+- **Redondeo:** `redondear()` evita errores binarios como `0.1 + 0.2`.
+- **Resultado desactualizado:** si cambia un dato, el resumen anterior se retira.
+  No es cálculo automático: hay que pulsar el botón.
+- **Imágenes:** `<picture>` ofrece WebP y deja JPG como alternativa; `aspect-ratio` y
+  `object-fit` evitan deformaciones. Solo el hero tiene dos anchos, así que solo él usa
+  varios tamaños en `srcset` con `sizes`.
+- **Sin JavaScript:** el menú sigue visible y el cotizador queda deshabilitado con un aviso.
 
-| Afirmación | Comprobación disponible | Estado |
-|---|---|---|
-| El cotizador valida los datos reforzados | 26 pruebas automáticas | Comprobado en Node |
-| `050`, `1e2`, `0x20`, `+50` y `20.0` se rechazan | Pruebas automáticas | Comprobado en Node |
-| El límite superior es 18 meses | Casos 23/05/2028 y 24/05/2028 | Comprobado en Node |
-| Los extras duplicados no se suman | Prueba automática | Comprobado en Node |
-| El descuento se aplica desde 200 invitados | Casos 199 y 200 | Comprobado en Node |
-| No hay inserción `innerHTML` en el resumen | Revisión del código | Comprobado en código |
-| Las 10 WebP de 400 px pesan menos de 15 KB | Tamaño de archivos | Comprobado en archivos |
-| Los recursos locales y `srcset` existen | Comprobación estática | Comprobado en archivos |
-| El diálogo devuelve el foco y se ve bien en móvil | Requiere navegador real | Pendiente |
-| Lighthouse móvil mejora frente a la línea base | Lighthouse no disponible en este entorno | Pendiente |
+## 9. Prevención de XSS
+**XSS (Cross-Site Scripting)** ocurre cuando una página interpreta como código un texto que
+escribió un atacante. Ejemplo: `<img src=x onerror=alert(1)>` insertado con `innerHTML`
+ejecutaría JavaScript.
 
-## Limitaciones de esta entrega
+Cómo se evitó:
+- No se usa `innerHTML`. El resumen se arma con `createElement`, `textContent`,
+  `createTextNode`, `DocumentFragment` y `replaceChildren`.
+- Los datos se validan antes de calcular.
+- Tipo, paquete y adicionales se comprueban contra las claves de `TARIFAS`.
 
-No se recibió historial `.git`. Por tanto, no se inventaron commits por reto.
-Tampoco se generaron capturas de navegador ni puntuaciones Lighthouse ficticias.
-Consulta `HALLAZGOS.md` para la lista de comprobaciones manuales pendientes.
+**Demostración:** escribe el ejemplo anterior como nombre, completa lo demás y calcula.
+Se verá como texto y no se ejecutará nada.
+
+La validación en el navegador no sustituye la validación en un servidor. Este proyecto no
+envía ni guarda datos.
+
+## 10. Accesibilidad
+HTML semántico, enlace «Saltar al contenido», etiquetas asociadas, foco visible, menú con
+`aria-expanded` y `aria-controls` (cierra con Escape), errores con `aria-invalid` y
+`aria-describedby`, resumen con `aria-live` y respeto a «reducir movimiento».
+El objetivo es WCAG 2.2 AA; **no se ha realizado una auditoría formal** (por ejemplo,
+Lighthouse o un lector de pantalla).
+
+## 11. Uso de inteligencia artificial y prompts
+Se usó **Claude (Anthropic)** para generar el código, los textos, las pruebas y esta
+documentación a partir de las especificaciones del laboratorio.
+
+Resumen del prompt principal:
+> «Actúa como desarrollador web senior y construye la web de Fiesta Viva con HTML, CSS y
+> JavaScript puro: secciones obligatorias, cotizador con reglas exactas, prevención de XSS,
+> diez pruebas con node:assert, diseño mobile-first, accesibilidad y uso exclusivo de las
+> imágenes proporcionadas».
+
+**Revisión del equipo (completar antes de entregar):**
+- [ ] Revisamos los textos, incluidas las características de cada paquete (propuestas por la IA).
+- [ ] Revisamos el código y podemos explicarlo.
+- [ ] Ejecutamos las pruebas en nuestro equipo.
+- [ ] Añadimos aquí otros prompts que hayamos usado.
+
+## 12. Correcciones al código generado por IA
+Detectadas al revisar la primera versión en Chrome:
+
+| Problema | Corrección |
+|---|---|
+| El resumen fijo tenía desplazamiento interno y podía ocultar el total | Se quitó la posición fija y la altura máxima |
+| La altura del hero podía recortar demasiado la ilustración en pantallas anchas | La altura ahora crece con el ancho y se ajustó `object-position` |
+| Quedaba un selector CSS de foco sin utilidad | Se eliminó |
+
+_Agrega las correcciones que haga tu equipo._
+
+## 13. Imágenes
+Las imágenes son **ilustraciones de referencia**, no fotografías de eventos reales.
+Solo se utilizan los recursos entregados en el laboratorio.
+
+## 14. Git
+```bash
+git init
+git add .
+git commit -m "feat: landing de Fiesta Viva con cotizador"
+```

@@ -1,0 +1,20 @@
+COPIA AQUÍ TUS 26 IMÁGENES ORIGINALES (sin cambiar los nombres)
+
+favicon.png
+logo-fiesta-viva.png
+hero-fiesta.jpg                 hero-fiesta.webp
+hero-fiesta-800.jpg             hero-fiesta-800.webp
+servicio-cumpleanos.jpg         servicio-cumpleanos.webp
+servicio-bodas.jpg              servicio-bodas.webp
+servicio-quinceanero.jpg        servicio-quinceanero.webp
+servicio-baby-shower.jpg        servicio-baby-shower.webp
+servicio-corporativo.jpg        servicio-corporativo.webp
+servicio-infantil.jpg           servicio-infantil.webp
+galeria-mesa-postres.jpg        galeria-mesa-postres.webp
+galeria-arco-globos.jpg         galeria-arco-globos.webp
+galeria-pista-baile.jpg         galeria-pista-baile.webp
+galeria-brindis.jpg             galeria-brindis.webp
+
+Después ejecuta:  node herramientas/verificar-imagenes.js
+Cuando todo salga OK, puedes borrar este archivo.
+
